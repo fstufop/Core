@@ -13,8 +13,11 @@ public protocol RequestType {
     /// Prefix added before the token in the Authorization header (e.g. "Bearer").
     /// Set to nil to send the token without any prefix.
     var tokenPrefix: String? { get }
+    /// Overrides the request's timeout interval. Set to nil to keep the system default.
+    var timeoutInterval: TimeInterval? { get }
 }
 
 public extension RequestType {
     var tokenPrefix: String? { "Bearer" }
+    var timeoutInterval: TimeInterval? { nil }
 }

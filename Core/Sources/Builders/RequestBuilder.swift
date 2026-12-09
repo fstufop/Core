@@ -25,7 +25,11 @@ enum RequestBuilder {
         var request = URLRequest(url: url)
         request.allHTTPHeaderFields = headers
         request.httpMethod = service.method.rawValue
-        
+
+        if let timeoutInterval = service.timeoutInterval {
+            request.timeoutInterval = timeoutInterval
+        }
+
         if let body = service.body,
            service.method != .get {
             let encoder = try JSONSerialization.data(withJSONObject: body, options: .prettyPrinted)

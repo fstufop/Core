@@ -106,14 +106,18 @@ public class API: HTTPProtocol {
     
     public func downloadImage(
         from urlString: String,
+        timeout: TimeInterval = 60,
         completion: @escaping (Result<UIImage?, HTTPError>) -> Void
     ) {
         guard let url = URL(string: urlString) else {
             completion(.failure(.invalidImageURL))
             return
         }
-        
-        URLSession.shared.dataTask(with: url) { data, response, error in
+
+        var request = URLRequest(url: url)
+        request.timeoutInterval = timeout
+
+        URLSession.shared.dataTask(with: request) { data, response, error in
             if let error = error {
                 print("=====> Image download Error: \(error)")
                 completion(.failure(.requestError(error)))
