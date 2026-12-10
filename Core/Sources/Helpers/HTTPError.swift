@@ -5,14 +5,14 @@ public enum HTTPError: LocalizedError {
     case expiredCredentials
     case noData
     case invalidURL
-    case invalidCredentials
+    case invalidCredentials(_ body: Any? = nil)
     case invalidImageURL
     case noInternet
     case parseFailed
     case statusCode(_ statusCode: Int, _ object: Any)
     case unknown
     case unauthorized
-    case serverError(_ statusCode: Int)
+    case serverError(_ statusCode: Int, _ body: Any? = nil)
     case requestFormDataError
     case requestError(_ error: Error)
 

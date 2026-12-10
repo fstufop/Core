@@ -18,15 +18,20 @@ struct ErrorResponseBuilder {
             NotificationCenter.default.post(name: Notification.Name("ExpiredCredentials"), object: nil)
             throw HTTPError.expiredCredentials
         case 422:
-            throw HTTPError.invalidCredentials
+            throw HTTPError.invalidCredentials(errorBody(from: data))
         case 500...504:
-            throw HTTPError.serverError(statusCode)
+            throw HTTPError.serverError(statusCode, errorBody(from: data))
         default:
-            if let data = data, let errorObject = try? HTTPDecodeBuilder.buildToDictionary(from: data) {
+            if let errorObject = errorBody(from: data) {
                 throw HTTPError.statusCode(statusCode, errorObject)
             } else {
                 throw HTTPError.unknown
             }
         }
+    }
+
+    private static func errorBody(from data: Data?) -> Any? {
+        guard let data = data else { return nil }
+        return try? HTTPDecodeBuilder.buildToDictionary(from: data)
     }
 }
