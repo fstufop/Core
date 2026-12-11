@@ -27,6 +27,10 @@ struct MultipartFormDataRequest {
             current
         }
 
+        if let timeoutInterval = service.timeoutInterval {
+            request.timeoutInterval = timeoutInterval
+        }
+
         request.httpBody = body.asData()
 
         return request

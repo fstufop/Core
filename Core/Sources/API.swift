@@ -73,7 +73,7 @@ public class API: HTTPProtocol {
             return
         }
         
-        URLSession.shared.dataTask(
+        session.dataTask(
             with: request,
             completionHandler: { responseData, response, error in
                 
